@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  /* Maintain a dark background but use a slightly off‑black tone for
+     improved contrast. */
+  background: #010a01;
+  /* Use a pale green for the default text colour to enhance
+     readability against the dark background. Individual elements in
+     the React components override this via Tailwind classes. */
+  color: #a0f0a0;
+  font-family: "Courier New", monospace;
+}
+
+/* TICKER */
+
+.ticker-wrap {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  border-top: 2px solid #00ff00;
+}
+
+.ticker-move {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: ticker 12s linear infinite; /* SPEED — lower = faster */
+}
+
+.ticker-item {
+  display: inline-block;
+  padding-right: 3rem;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
